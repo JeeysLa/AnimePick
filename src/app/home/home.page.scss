@@ -1,0 +1,301 @@
+@import 'swiper/css';
+@import 'swiper/css/pagination';
+
+/* ================= GLOBAL ================= */
+:root {
+  --page-padding: 16px;
+  --section-gap: 20px;
+}
+
+.custom-toolbar {
+  --background: #121212;
+  backdrop-filter: blur(10px);
+
+  --color: white;
+}
+
+ion-content {
+  --background: #121212;
+
+  /* 🔥 penting: reset ionic padding */
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+/* ================= WRAPPER ================= */
+.bg-wrapper {
+  padding: 0 var(--page-padding);
+  position: relative;
+  padding-bottom: 24px;
+}
+
+/* 🔥 background blur */
+.bg-wrapper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background: var(--bg-image) center/cover no-repeat;
+
+  filter: blur(30px);
+  opacity: 0.25;
+  transform: scale(1.1);
+
+  z-index: -2;
+}
+
+/* 🔥 overlay */
+.bg-wrapper::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0,0,0,0.5);
+
+  z-index: -1;
+}
+
+/* ================= SEARCH ================= */
+ion-searchbar {
+  --background: rgba(255,255,255,0.08);
+  --color: white;
+  --placeholder-color: rgba(255,255,255,0.6);
+
+  --border-radius: 12px;
+
+  margin: 12px 0;
+  backdrop-filter: blur(10px);
+}
+
+
+/* ================= SWIPER (🔥 FIX UTAMA) ================= */
+swiper-container {
+  display: block;
+
+  /* 🔥 ini yang bikin gak nempel */
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  height: 240px;
+
+  margin-top: 8px;
+  margin-bottom: var(--section-gap);
+
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* 🎬 gambar cinematic */
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  animation: zoom 8s ease-in-out infinite;
+}
+
+/* 🔥 overlay */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.95),
+    rgba(0,0,0,0.5),
+    rgba(0,0,0,0.1)
+  );
+}
+
+/* ================= HERO CONTENT ================= */
+.hero-content {
+  position: absolute;
+  bottom: 16px;
+  left: 12px;
+  right: 12px;
+}
+
+.hero-title {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0;
+
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+.hero-score {
+  color: gold;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.hero-wrapper {
+  padding: 0 10px;
+}
+
+/* ================= SECTION ================= */
+.section {
+  margin-top: 10px;
+}
+
+.section h2 {
+  color: white;
+  margin-left: 12px;
+  margin-bottom: 6px;
+
+  /* 🔥 align sama card */
+  padding-left: 2px;
+}
+
+.section:first-of-type {
+  margin-top: 0 !important;
+}
+
+.section + .section {
+  margin-top: 6px !important;
+}
+
+/* ================= SCROLL ================= */
+.anime-scroll {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+
+  padding: 4px 0 0 0;
+
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+
+  margin-left:10px;
+  margin-right: 10px;
+
+  padding-left: 10px;
+  padding-right: 10px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ================= CARD ================= */
+.anime-card {
+  min-width: 120px;
+  max-width: 120px;
+
+  display: flex;
+  flex-direction: column;
+
+  scroll-snap-align: start;
+  transition: transform 0.25s ease;
+}
+
+.anime-card:hover {
+  transform: scale(1.07);
+}
+
+/* ================= IMAGE ================= */
+.anime-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 14px;
+
+  box-shadow:
+    0 6px 14px rgba(0,0,0,0.6),
+    0 12px 24px rgba(0,0,0,0.3);
+}
+
+/* ================= TITLE ================= */
+.title {
+  font-size: 12px;
+  color: white;
+  margin-top: 6px;
+  padding: 0 4px;
+
+  line-height: 1.3;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ================= SCORE ================= */
+.score {
+  font-size: 12px;
+  color: gold;
+  margin-top: auto;
+  padding: 0 4px 6px;
+}
+
+/* ================= GENRE ================= */
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.genre-box {
+  background: #1e1e2f;
+  color: white;
+  border-radius: 12px;
+
+  word-break: break-word;    // pecah kata panjang
+  line-height: 1.2;
+
+  height: 70px;              // 🔥 samain tinggi semua
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  padding: 8px;
+  font-weight: 600;
+
+  overflow: hidden;          // 🔥 biar nggak keluar
+}
+
+.genre-box:hover {
+  background: #3a3a5a;
+  transform: scale(1.05);
+}
+
+.genre-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 10px;
+  margin-left:10px;
+  margin-right: 10px;
+}
+
+.genre-chip {
+  padding: 8px 16px;
+  border-radius: 20px;
+
+  border: 1px solid rgba(69, 69, 70, 0.2);
+  color: #cfd8ff;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  background: rgba(69, 69, 70, 0.2);
+
+  transition: 0.2s;
+}
+
+.genre-chip:active {
+  background: rgba(69, 69, 70, 0.2);
+  transform: scale(0.95);
+}
+
+ion-content {
+  --padding-top: 0;
+}
+

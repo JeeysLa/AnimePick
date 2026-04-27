@@ -1,0 +1,189 @@
+:root {
+  --page-padding: 16px;
+}
+
+ion-content {
+  --background: #121212;
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+/* ================= HEADER ================= */
+.custom-header ion-toolbar {
+  --background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+ion-title {
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* 🔥 BACK BUTTON */
+.back-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+}
+
+.back-btn ion-icon {
+  color: white;
+  font-size: 22px;
+}
+
+/* ================= BG ================= */
+.bg-wrapper {
+  position: relative;
+  min-height: 100%;
+  padding-bottom: 60px;
+}
+
+.bg-wrapper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--bg-image) center/cover no-repeat;
+  filter: blur(30px);
+  opacity: 0.25;
+  transform: scale(1.1);
+  z-index: -2;
+}
+
+.bg-wrapper::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: -1;
+}
+
+/* ================= HERO ================= */
+.detail-hero {
+  margin: 16px;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  height: auto;
+}
+
+.detail-hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* overlay cinematic */
+.overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.95) 0%,
+    rgba(0,0,0,0.6) 40%,
+    rgba(0,0,0,0.2) 70%,
+    transparent 100%
+  );
+}
+
+/* ================= HERO CONTENT ================= */
+.hero-content {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+
+  color: white;
+}
+
+.hero-content h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.score {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+/* ================= BODY ================= */
+.detail-body {
+  max-width: 500px;           
+  margin: 0px auto 0;     
+  
+  padding: 18px;
+  margin: 16px;
+
+  border-radius: 20px;
+
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(14px);
+
+  color: white;
+}
+
+/* ================= SYNOPSIS ================= */
+.synopsis {
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+/* ================= INFO ================= */
+.info {
+  display: flex;
+  gap: 10px;
+}
+
+.info-item {
+  flex: 1;
+  background: rgba(255,255,255,0.08);
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.info-item span {
+  display: block;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.info-item b {
+  font-size: 13px;
+}
+
+.genre-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 10px;
+  margin-left:10px;
+  margin-right: 10px;
+}
+
+.genre-chip {
+  padding: 8px 16px;
+  border-radius: 20px;
+
+  border: 1px solid rgba(69, 69, 70, 0.2);
+  color: #cfd8ff;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  background: rgba(69, 69, 70, 0.2);
+
+  transition: 0.2s;
+}
+
+.genre-chip:active {
+  background: rgba(69, 69, 70, 0.2);
+  transform: scale(0.95);
+}
