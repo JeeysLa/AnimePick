@@ -12,15 +12,21 @@
   </ion-header>
   
   <div class="grid">
-    <div 
-      class="card"
-      *ngFor="let anime of animeList"
-      (click)="goToDetail(anime.mal_id)"
-    >
-      <img [src]="anime.images?.jpg?.image_url" />
-      <p>{{ anime.title }}</p>
-      <p class="score">⭐ {{ anime.score }}</p>
-    </div>
+<div class="card"
+     *ngFor="let anime of animeList"
+     (click)="goToDetail(anime.mal_id)">
+
+  <img [src]="anime.images?.jpg?.image_url" />
+
+  <p class="score">
+    ⭐ {{ anime.score || 'N/A' }}
+  </p>
+
+  <p>
+    {{ anime.title }}
+  </p>
+
+</div>
   </div>
 
 </ion-content>

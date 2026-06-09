@@ -12,27 +12,39 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content 
+<ion-content
   *ngIf="anime"
   [fullscreen]="true"
-  [style.--bg-image]="'url(' + anime.images?.jpg?.large_image_url + ')'"
->
+  [style.--bg-image]="'url(' + anime.images?.jpg?.large_image_url + ')'">
 
   <div class="bg-wrapper">
 
-    <!-- 🔥 HERO FULL -->
+    <!-- HERO -->
     <div class="detail-hero">
-      <img [src]="anime.images?.jpg?.large_image_url" />
+
+      <img
+        class="detail-banner-img"
+        [src]="anime.images?.jpg?.large_image_url" />
 
       <div class="overlay"></div>
 
       <div class="hero-content">
+
         <h1>{{ anime.title }}</h1>
-        <p class="score">⭐ {{ anime.score }}</p>
+
+        <p class="release-date">
+           {{ anime.aired?.from | date:'dd MMM yyyy' }}
+        </p>
+
+        <p class="score">
+          ⭐ {{ anime.score || 'N/A' }}
+        </p>
+
       </div>
+
     </div>
 
-    <!-- 🔥 CONTENT -->
+    <!-- BODY -->
     <div class="detail-body">
 
       <p class="synopsis">
@@ -40,9 +52,10 @@
       </p>
 
       <div class="info">
+
         <div class="info-item">
           <span>Episodes</span>
-          <b>{{ anime.episodes }}</b>
+          <b>{{ anime.episodes || '?' }}</b>
         </div>
 
         <div class="info-item">
@@ -54,17 +67,26 @@
           <span>Rating</span>
           <b>{{ anime.rating }}</b>
         </div>
+
+        <div class="info-item">
+          <span>Type</span>
+          <b>{{ anime.type }}</b>
+        </div>
+
       </div>
 
-        <div class="genre-container">
-      <span 
-        class="genre-chip"
-        *ngFor="let g of anime?.genres"
-        (click)="goToGenre(g.mal_id)"
-      >
-        {{ g.name }}
-      </span>
-    </div>
+      <div class="genre-container">
+
+        <span
+          class="genre-chip"
+          *ngFor="let g of anime?.genres"
+          (click)="goToGenre(g.mal_id)">
+
+          {{ g.name }}
+
+        </span>
+
+      </div>
 
     </div>
 

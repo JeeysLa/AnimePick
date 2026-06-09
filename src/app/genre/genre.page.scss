@@ -2,6 +2,8 @@
   --page-padding: 16px;
 }
 
+/* ================= HEADER ================= */
+
 ion-header {
   --background: transparent;
 }
@@ -15,151 +17,132 @@ ion-header::part(background) {
   background: transparent !important;
 }
 
-/* ================= BASE ================= */
-ion-content {
-  --background: #121212;
-
-  /* 🔥 spacing utama pindah ke sini */
-  --padding-start: var(--page-padding);
-  --padding-end: var(--page-padding);
-}
-
-/* ================= WRAPPER ================= */
-.bg-wrapper {
-  width: 100%;
-  max-width: 500px;
-  margin: 0 auto;
-
-  min-height: 100%;
-  padding-bottom: 30px;
-}
-
-/* 🔥 background gelap */
-.bg-wrapper::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-
-  background: #000;
-  opacity: 0.5;
-
-  z-index: -1;
-}
-
-/* ================= HEADER ================= */
-.custom-header {
-  --background: transparent;
-  box-shadow: none;
-}
-
 ion-title {
   color: white;
-  font-weight: 600;
-  opacity: 0.9;
+  font-weight: 700;
 }
 
-/* ================= SEARCH ================= */
+/* ================= CONTENT ================= */
 
-ion-searchbar {
-  --background: rgba(255,255,255,0.08);
-  --color: white;
-  --placeholder-color: rgba(255,255,255,0.6);
+ion-content {
+  --background: #0b0b0f;
 
-  --border-radius: 12px;
-
-  margin: 12px 0;
-  backdrop-filter: blur(10px);
-}
-
-/* ================= TITLE ================= */
-.section-title {
-  color: white;
-  margin: 16px 0 12px;
-  font-size: 18px;
-  font-weight: 600;
-
-  padding-left: 16px;
-  padding-right: 16px;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
 }
 
 /* ================= GRID ================= */
+
 .grid {
   display: grid;
+
   grid-template-columns: repeat(3, 1fr);
+
   gap: 14px;
 
-  margin-top: 8px;
-
-  padding-left: 16px;
-  padding-right: 16px;
+  padding:
+    5px
+    16px
+    24px;
 }
 
 /* ================= CARD ================= */
+
 .card {
+  position: relative;
+
   color: white;
-  font-size: 12px;
-  transition: all 0.25s ease;
+
+  transition: 0.25s ease;
 
   animation: fadeInUp 0.4s ease;
 }
 
 .card:hover {
-  transform: scale(1.06) translateY(-3px);
+  transform: scale(1.04);
 }
 
 /* ================= IMAGE ================= */
+
 .card img {
   width: 100%;
-  height: 165px;
+
+  height: 170px;
+
   object-fit: cover;
-  border-radius: 12px;
+
+  border-radius: 16px;
+
+  display: block;
 
   box-shadow:
-    0 6px 14px rgba(0,0,0,0.6),
-    0 12px 24px rgba(0,0,0,0.3);
+    0 8px 18px rgba(0,0,0,0.45),
+    0 12px 24px rgba(0,0,0,0.22);
 }
 
-/* ================= TEXT ================= */
+/* ================= TITLE ================= */
+
 .card p {
-  margin-top: 6px;
+  margin: 8px 4px 0;
 
   font-size: 12px;
-  line-height: 1.3;
+  line-height: 1.35;
+
+  color: white;
 
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+
   overflow: hidden;
 }
 
-/* ================= STATES ================= */
+/* ================= SCORE ================= */
+
+.score {
+  position: absolute;
+
+  left: 6px;
+  bottom: 43px;
+
+  background: rgba(0,0,0,0.75);
+
+  color: gold;
+
+  padding: 4px 8px;
+
+  border-radius: 10px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  backdrop-filter: blur(6px);
+
+  z-index: 5;
+
+  margin: 0 !important;
+}
+
+/* ================= LOADING ================= */
+
 .loading,
 .empty {
   text-align: center;
+
   color: #aaa;
+
   margin-top: 24px;
 }
 
-/* ================= BACK BUTTON ================= */
-.back-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(0,0,0,0.5);
-  backdrop-filter: blur(10px);
-}
-
-.back-btn ion-icon {
-  color: white;
-  font-size: 22px;
-}
-
 /* ================= ANIMATION ================= */
+
 @keyframes fadeInUp {
   from {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

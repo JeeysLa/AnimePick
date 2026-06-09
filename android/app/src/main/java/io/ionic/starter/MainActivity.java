@@ -1,4 +1,4 @@
-package io.ionic.starter;
+package com.jesen.animepick;
 
 import com.getcapacitor.BridgeActivity;
 

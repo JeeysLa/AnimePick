@@ -41,13 +41,21 @@ export class HomePage implements OnInit {
 
     Object.assign(swiperEl, {
       slidesPerView: 1,
-      loop: true,
+      spaceBetween: 12,
+      centeredSlides: false,
+
+      loop: false,
+
       autoplay: {
         delay: 2500,
         disableOnInteraction: false,
       },
+
       speed: 1000,
-      pagination: { clickable: true },
+
+      pagination: {
+        clickable: true,
+      },
     });
 
     swiperEl.initialize();

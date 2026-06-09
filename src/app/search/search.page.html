@@ -1,15 +1,15 @@
 <ion-header translucent="true">
   <ion-toolbar class="custom-toolbar">
 
-    <!-- 🔙 BACK -->
     <ion-buttons slot="start">
       <ion-button (click)="goBack()">
         <ion-icon name="arrow-back"></ion-icon>
       </ion-button>
     </ion-buttons>
 
-    <!-- 🔍 SEARCH -->
     <ion-searchbar
+      #searchBar
+      autofocus
       placeholder="Search Anime..."
       (ionInput)="onSearchChange($event)"
       show-clear-button="focus">
@@ -22,44 +22,67 @@
 
   <div class="bg-wrapper">
 
-    <!-- 🔥 RECOMMENDATION -->
+    <!-- Recommendation -->
     <div *ngIf="!query">
-      <h2 class="section-title">Recommendation</h2>
+
+      <h2 class="section-title">
+        Recommendation
+      </h2>
 
       <div class="grid">
-        <div 
+
+        <div
           class="card"
           *ngFor="let anime of randomAnime"
           (click)="goToDetail(anime.mal_id)"
         >
+
           <img [src]="anime.images?.jpg?.image_url" />
-          <p>{{ anime.title }}</p>
+
+          <p>
+            {{ anime.title }}
+          </p>
+
         </div>
+
       </div>
+
     </div>
 
-    <!-- ⏳ LOADING -->
+    <!-- Loading -->
     <div *ngIf="isLoading" class="loading">
       Loading...
     </div>
 
-    <!-- ❌ EMPTY -->
-    <p *ngIf="!isLoading && results.length === 0 && query" class="empty">
+    <!-- Empty -->
+    <p
+      *ngIf="!isLoading && results.length === 0 && query"
+      class="empty"
+    >
       Anime Not Found
     </p>
 
-    <!-- 🔥 SEARCH RESULT -->
+    <!-- Search Result -->
     <div *ngIf="query && results.length > 0">
+
       <div class="grid">
-        <div 
+
+        <div
           class="card"
           *ngFor="let anime of results"
           (click)="goToDetail(anime.mal_id)"
         >
+
           <img [src]="anime.images?.jpg?.image_url" />
-          <p>{{ anime.title }}</p>
+
+          <p>
+            {{ anime.title }}
+          </p>
+
         </div>
+
       </div>
+
     </div>
 
   </div>

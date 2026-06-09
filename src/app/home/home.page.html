@@ -1,28 +1,45 @@
+<ion-header>
+  <ion-toolbar class="custom-toolbar">
+    <ion-searchbar
+      placeholder="Search Anime..."
+      (click)="goToSearch()"
+      readonly>
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
 <ion-content 
   [style.--bg-image]="'url(' + topAnime[0]?.images?.jpg?.image_url + ')'"
 >
 
   <div class="bg-wrapper">
 
-    <ion-searchbar
-      placeholder="Search Anime..."
-      (click)="goToSearch()"
-      readonly>
-    </ion-searchbar>
-
     <!-- HERO -->
     <div class="hero-wrapper">
       <swiper-container #swiperRef init="false" class="hero-slider">
         <swiper-slide *ngFor="let anime of topAnime.slice(0,7)">
-          <div class="hero">
+
+          <div class="hero"
+          (click)="goToDetail(anime.mal_id)"
+          >
+
             <img class="hero-img"
                  [src]="anime.images?.jpg?.large_image_url" />
+
             <div class="hero-overlay"></div>
+
             <div class="hero-content">
-              <h1 class="hero-title">{{ anime.title }}</h1>
-              <p class="hero-score">⭐ {{ anime.score }}</p>
+              <h1 class="hero-title">
+                {{ anime.title }}
+              </h1>
+
+              <div class="hero-score">
+                ⭐ {{ anime.score }}
+              </div>
             </div>
+
           </div>
+
         </swiper-slide>
       </swiper-container>
     </div>
@@ -30,42 +47,76 @@
     <!-- NEW ANIME -->
     <div class="section">
       <h2>New Anime</h2>
+
       <div class="anime-scroll">
+
         <div class="anime-card" 
              *ngFor="let anime of airingAnime"
              (click)="goToDetail(anime.mal_id)">
-          <img [src]="anime.images?.jpg?.image_url" />
-          <p class="title">{{ anime.title }}</p>
+
+          <div class="image-wrapper">
+
+            <img [src]="anime.images?.jpg?.image_url" />
+
+            <div class="score">
+              ⭐ {{ anime.score || 'N/A' }}
+            </div>
+
+          </div>
+
+          <p class="title">
+            {{ anime.title }}
+          </p>
+
         </div>
+
       </div>
     </div>
 
     <!-- TOP RATING -->
     <div class="section">
       <h2>Top Rating</h2>
+
       <div class="anime-scroll">
+
         <div class="anime-card" 
              *ngFor="let anime of topAnime"
              (click)="goToDetail(anime.mal_id)">
-          <img [src]="anime.images?.jpg?.image_url" />
-          <p class="title">{{ anime.title }}</p>
-          <p class="score">⭐ {{ anime.score }}</p>
+
+          <div class="image-wrapper">
+
+            <img [src]="anime.images?.jpg?.image_url" />
+
+            <div class="score">
+              ⭐ {{ anime.score || 'N/A' }}
+            </div>
+
+          </div>
+
+          <p class="title">
+            {{ anime.title }}
+          </p>
+
         </div>
+
       </div>
     </div>
 
-    <!-- 🔥 GENRES (PINDAH KE SINI) -->
-    <div class="section">
+    <!-- GENRES -->
+    <div class="section genres-section">
       <h2>Genres</h2>
 
       <div class="genre-container">
+
         <div 
           class="genre-chip" 
           *ngFor="let genre of genres; trackBy: trackById"
-          (click)="goToGenre(genre.mal_id)"
-        >
+          (click)="goToGenre(genre.mal_id)">
+
           {{ genre.name }}
+
         </div>
+
       </div>
     </div>
 
