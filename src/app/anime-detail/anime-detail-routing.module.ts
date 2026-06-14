@@ -4,7 +4,7 @@ import { AnimeDetailPage } from './anime-detail.page';
 
 const routes: Routes = [
   {
-    path: ':id',
+    path: '',
     component: AnimeDetailPage
   }
 ];
@@ -14,4 +14,3 @@ const routes: Routes = [
   exports: [RouterModule],
 })
 export class AnimeDetailPageRoutingModule {}
-
