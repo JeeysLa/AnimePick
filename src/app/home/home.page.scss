@@ -113,7 +113,8 @@ ion-searchbar {
 /* ================= HERO ================= */
 .hero-wrapper {
   padding: 0 10px;
-  margin-top: -10px;
+  margin-top: 70px;
+  margin-bottom: 24px; 
 }
 
 .hero {
@@ -243,7 +244,7 @@ swiper-container::part(bullet-active) {
 
 /* ================= SECTION ================= */
 .section {
-  margin-top: 22px;
+  margin-top: -15px;
 }
 
 .genres-section {
@@ -436,3 +437,4 @@ swiper-container::part(bullet-active) {
   background: rgba(69, 69, 70, 0.2);
   transform: scale(0.95);
 }
+
