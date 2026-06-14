@@ -1,0 +1,30 @@
+<ion-header translucent>
+  <ion-toolbar>
+    <ion-title>Bookmark</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  <ion-list *ngIf="bookmarks.length; else emptyState">
+    <ion-item *ngFor="let anime of bookmarks" button detail lines="none" (click)="goToDetail(anime.mal_id)">
+      <ion-thumbnail slot="start">
+        <img [src]="anime.images?.jpg?.image_url" />
+      </ion-thumbnail>
+      <ion-label>
+        <h2>{{ anime.title }}</h2>
+        <p>⭐ {{ anime.score || 'N/A' }}</p>
+      </ion-label>
+      <ion-button slot="end" fill="clear" color="danger" (click)="removeBookmark(anime.mal_id); $event.stopPropagation();">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #emptyState>
+    <div class="empty-state">
+      <ion-icon name="bookmark-outline"></ion-icon>
+      <h2>No bookmarks yet</h2>
+      <p>Tambahkan anime favoritmu dari halaman detail untuk melihatnya di sini.</p>
+    </div>
+  </ng-template>
+</ion-content>

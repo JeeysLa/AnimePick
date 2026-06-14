@@ -1,0 +1,24 @@
+<ion-header translucent>
+  <ion-toolbar>
+    <ion-title>Setting</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  <ion-list>
+    <ion-item>
+      <ion-label>Dark Mode</ion-label>
+      <ion-toggle slot="end" [(ngModel)]="darkMode" (ionChange)="toggleDarkMode()"></ion-toggle>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Notifikasi</ion-label>
+      <ion-note slot="end">Coming soon</ion-note>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Bahasa</ion-label>
+      <ion-note slot="end">Indonesia</ion-note>
+    </ion-item>
+  </ion-list>
+</ion-content>

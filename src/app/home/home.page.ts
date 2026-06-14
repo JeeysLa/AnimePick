@@ -143,11 +143,11 @@ loadGenres() {
     this.router.navigate(['/anime', id]);
   }
 
-  goToGenre(id: number) { // 🔥 TAMBAHAN
+  goToGenre(id: number) {
     this.router.navigate(['/genre', id]);
   }
 
   trackById(index: number, item: any) {
-  return item.mal_id;
-}
+    return item.mal_id;
+  }
 }

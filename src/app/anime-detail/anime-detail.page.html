@@ -75,17 +75,20 @@
 
       </div>
 
-      <div class="genre-container">
+      <div class="action-buttons">
+        <ion-button expand="block" fill="solid" color="tertiary" (click)="toggleBookmark()">
+          <ion-icon [name]="isBookmarked ? 'bookmark' : 'bookmark-outline'" slot="start"></ion-icon>
+          {{ isBookmarked ? 'Bookmarked' : 'Add Bookmark' }}
+        </ion-button>
+      </div>
 
+      <div class="genre-container">
         <span
           class="genre-chip"
           *ngFor="let g of anime?.genres"
           (click)="goToGenre(g.mal_id)">
-
           {{ g.name }}
-
         </span>
-
       </div>
 
     </div>

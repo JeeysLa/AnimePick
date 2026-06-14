@@ -22,6 +22,35 @@ ion-content {
   --padding-start: 0;
   --padding-end: 0;
   --padding-top: 0;
+  pointer-events: auto;
+  touch-action: auto;
+  position: relative;
+  z-index: 0;
+}
+
+.bg-wrapper {
+  pointer-events: auto;
+  touch-action: auto;
+  position: relative;
+  z-index: 0;
+}
+
+swiper-container,
+swiper-slide,
+.hero,
+.hero-overlay,
+.hero-content,
+.anime-scroll,
+.anime-card,
+.genre-container,
+.genre-chip {
+  pointer-events: auto;
+  touch-action: auto;
+}
+
+swiper-container {
+  position: relative;
+  z-index: 0;
 }
 
 /* ================= WRAPPER ================= */
