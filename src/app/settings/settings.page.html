@@ -1,0 +1,65 @@
+<ion-header>
+  <ion-toolbar class="custom-toolbar">
+    <ion-title>Settings</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="bg-wrapper">
+    <div class="settings-container">
+      <!-- Profile Card -->
+      <div class="profile-card">
+        <div class="avatar-wrapper">
+          <ion-icon name="person-circle-outline"></ion-icon>
+        </div>
+        <div class="profile-info">
+          <h2>User AnimePick</h2>
+          <p>Dukung aplikasi favoritmu!</p>
+        </div>
+      </div>
+
+      <!-- Settings Menu List -->
+      <div class="settings-list">
+        <div class="settings-group">
+          <div class="group-title">Aplikasi</div>
+          
+          <button class="settings-item" (click)="rateApp()">
+            <div class="item-icon rate-icon">
+              <ion-icon name="star"></ion-icon>
+            </div>
+            <div class="item-text">
+              <h3>Beri Rating Aplikasi</h3>
+              <p>Berikan rating bintang 5 di Google Play Store</p>
+            </div>
+            <ion-icon name="chevron-forward-outline" class="chevron"></ion-icon>
+          </button>
+
+          <button class="settings-item" (click)="shareApp()">
+            <div class="item-icon share-icon">
+              <ion-icon name="share-social-outline"></ion-icon>
+            </div>
+            <div class="item-text">
+              <h3>Bagikan Aplikasi</h3>
+              <p>Bagikan keseruan AnimePick ke teman-temanmu</p>
+            </div>
+            <ion-icon name="chevron-forward-outline" class="chevron"></ion-icon>
+          </button>
+        </div>
+
+        <div class="settings-group">
+          <div class="group-title">Info Lainnya</div>
+
+          <div class="settings-item no-action">
+            <div class="item-icon version-icon">
+              <ion-icon name="information-circle-outline"></ion-icon>
+            </div>
+            <div class="item-text">
+              <h3>Versi Aplikasi</h3>
+              <p>v0.0.1 (Beta)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

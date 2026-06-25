@@ -17,7 +17,7 @@ export class HomePage implements OnInit {
 
   airingAnime: any[] = [];
   topAnime: any[] = [];
-  genres: any[] = []; // 🔥 TAMBAHAN
+
 
   constructor(
     private animeService: AnimeService,
@@ -26,7 +26,6 @@ export class HomePage implements OnInit {
 
   ngOnInit() {
     this.loadAnime();
-    this.loadGenres(); // 🔥 TAMBAHAN
   }
 
   // 🔥 SWIPER
@@ -79,60 +78,7 @@ export class HomePage implements OnInit {
     });
   }
 
-  // 🔥 LOAD GENRE (BARU)
-loadGenres() {
-  this.animeService.getGenres().subscribe((res: any) => {
 
-    const excludedGenres = [
-      'Hentai',
-      'Boys Love',
-      'Girls Love',
-      'Avant Garde',
-      'Award Winning',
-      'Suspense',
-      'Erotica',
-      'Adult Cast',
-      'Anthropomorphic',
-      'CGDCT',
-      'Childcare',
-      'Combat Sports',
-      'Crossdressing',
-      'Delinquents',
-      'Detective',
-      'Gag Humor',
-      'Gore',
-      'High Stakes Game',
-      'Idols (Female)',
-      'Idols (Male)',
-      'Historical',
-      'Pets',
-      'Performing Arts',
-      'Otaku Culture',
-      'Racing',
-      'Showbiz',
-      'Vampire',
-      'Time Travel',
-      'Organized Crime',
-      'Strategy Game',
-      'Team Sports',
-      'Urban Fantasy',
-      'Super Power',
-      'Reverse Harem',
-      'Kids',
-      'Villainess',
-      'Magical Sex Shift',
-      'Love Polygon',
-      'Love Status Quo',
-      'Iyashikei',
-      'Video Game',
-
-    ];
-
-    this.genres = res.data
-      .filter((genre: any) => !excludedGenres.includes(genre.name))
-      .slice(0, 50);
-  });
-}
 
   // 🔥 NAVIGASI
   goToSearch() {
@@ -143,9 +89,7 @@ loadGenres() {
     this.router.navigate(['/anime', id]);
   }
 
-  goToGenre(id: number) { // 🔥 TAMBAHAN
-    this.router.navigate(['/genre', id]);
-  }
+
 
   trackById(index: number, item: any) {
   return item.mal_id;

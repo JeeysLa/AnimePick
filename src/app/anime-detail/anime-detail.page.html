@@ -30,7 +30,22 @@
 
       <div class="hero-content">
 
-        <h1>{{ anime.title }}</h1>
+        <div class="title-row">
+
+          <h1>{{ anime.title }}</h1>
+
+          <ion-button
+            fill="clear"
+            class="bookmark-btn"
+            (click)="toggleBookmark()">
+
+            <ion-icon
+              [name]="isBookmarked ? 'bookmark' : 'bookmark-outline'">
+            </ion-icon>
+
+          </ion-button>
+
+        </div>
 
         <p class="release-date">
            {{ anime.aired?.from | date:'dd MMM yyyy' }}

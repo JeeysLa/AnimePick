@@ -1,0 +1,96 @@
+/* Custom toolbar styling matching home page */
+.custom-toolbar {
+  --background: rgba(18, 18, 18, 0.95);
+  --color: white;
+  --border-width: 0;
+  padding-top: env(safe-area-inset-top);
+  
+  ion-title {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+}
+
+ion-content {
+  --background: #0b0b0f;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+}
+
+.bg-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 16px;
+  padding-bottom: 90px;
+  box-sizing: border-box;
+}
+
+/* Background blur and overlay gradient matching home page */
+.bg-wrapper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.12), transparent 60%),
+              radial-gradient(circle at bottom left, rgba(239, 68, 68, 0.08), transparent 60%);
+  filter: blur(20px);
+  pointer-events: none;
+  z-index: -2;
+}
+
+.bg-wrapper::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45),
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.98)
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ================= GENRE GRID ================= */
+
+.genres-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.genre-chip {
+  padding: 10px 18px;
+  border-radius: 20px;
+  color: #cfd8ff;
+  font-size: 14px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 20;
+
+  &:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ================= SKELETON ================= */
+
+.loading-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.skeleton-chip {
+  opacity: 0.15;
+}

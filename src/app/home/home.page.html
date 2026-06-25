@@ -9,40 +9,35 @@
 </ion-header>
 
 <ion-content 
-  [style.--bg-image]="'url(' + topAnime[0]?.images?.jpg?.image_url + ')'"
->
+  scroll-y="true"
+  [style.--bg-image]="'url(' + topAnime[0]?.images?.jpg?.image_url + ')'">
 
   <div class="bg-wrapper">
 
     <!-- HERO -->
-    <div class="hero-wrapper">
-      <swiper-container #swiperRef init="false" class="hero-slider">
-        <swiper-slide *ngFor="let anime of topAnime.slice(0,7)">
+<div 
+class="hero"
+(click)="goToDetail(topAnime[0]?.mal_id)">
 
-          <div class="hero"
-          (click)="goToDetail(anime.mal_id)"
-          >
+  <img 
+  class="hero-img"
+  [src]="topAnime[0]?.images?.jpg?.large_image_url"/>
 
-            <img class="hero-img"
-                 [src]="anime.images?.jpg?.large_image_url" />
+  <div class="hero-overlay"></div>
 
-            <div class="hero-overlay"></div>
+  <div class="hero-content">
 
-            <div class="hero-content">
-              <h1 class="hero-title">
-                {{ anime.title }}
-              </h1>
+    <h1 class="hero-title">
+      {{topAnime[0]?.title}}
+    </h1>
 
-              <div class="hero-score">
-                ⭐ {{ anime.score }}
-              </div>
-            </div>
-
-          </div>
-
-        </swiper-slide>
-      </swiper-container>
+    <div class="hero-score">
+      ⭐ {{topAnime[0]?.score}}
     </div>
+
+  </div>
+
+</div>
 
     <!-- NEW ANIME -->
     <div class="section">
@@ -96,24 +91,6 @@
           <p class="title">
             {{ anime.title }}
           </p>
-
-        </div>
-
-      </div>
-    </div>
-
-    <!-- GENRES -->
-    <div class="section genres-section">
-      <h2>Genres</h2>
-
-      <div class="genre-container">
-
-        <div 
-          class="genre-chip" 
-          *ngFor="let genre of genres; trackBy: trackById"
-          (click)="goToGenre(genre.mal_id)">
-
-          {{ genre.name }}
 
         </div>
 
